@@ -14,7 +14,7 @@ or
 Q = OOQP(V, q; A=A, b=b, C=C, g=g)
 ```
 
-defines the `OOQP` model:
+defines the standard `OOQP` model:
 
 $$
 \begin{array}
@@ -85,7 +85,7 @@ Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
 
 ## Solved by `mpcQP`
 
-`mpcQP` wraps `OOQP(...) + solveOOQP(...)`:
+`mpcQP` wraps `OOQP(...) + solveOOQP(...)`, and solves QP in the following forms:
 
 * `x, status = mpcQP(V, q, A, b, C, g; settings)` solves the standard `OOQP` model
 * `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤z≤u'` model
