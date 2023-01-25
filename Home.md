@@ -49,15 +49,15 @@ x, status = solveOOQP(Q)  #solve by Algorithm MPC (Mehrotra Predictor-Corrector)
 outputs
 
 ```
-(solutionQP{Float64}([1.5778379780916563e-14, 0.2999999999999846, 0.6999999999999996], [-1.113750000000001], [0.03450000000000125, 2.288436564531734e-16, 1.1948863025210983e-15, 3.1756152439630536e-16, 0.040750000000000446], [1.5778381702536896e-14, 0.29999999999998467, 0.6999999999999994, 0.6999999999999842, 4.294136336840918e-16]), 15)
+(LightenQP.Solution{Float64}([1.5778379780916563e-14, 0.2999999999999846, 0.6999999999999996], [-1.113750000000001], [0.03450000000000125, 2.288436564531734e-16, 1.1948863025210983e-15, 3.1756152439630536e-16, 0.040750000000000446], [1.5778381702536896e-14, 0.29999999999998467, 0.6999999999999994, 0.6999999999999842, 4.294136336840918e-16]), 15)
 ```
 
 where
 
 ```
-    x::solutionQP   : structure containing the primal solution 'x', dual variables 'y' and 'z' corresponding to the equality 
+    x::Solution   : structure containing the primal solution 'x', dual variables 'y' and 'z' corresponding to the equality 
                      and inequality multipliers respectively, and slack variables 's'
-    status::Int     : > 0 if successful (=iter_count), 0 if infeasibility detected, < 0 if not converged (=-iter_count)
+    status::Int   : > 0 if successful (=iter_count), 0 if infeasibility detected, < 0 if not converged (=-iter_count)
 ```
 
 Hence, to retrieve the optimal solution
