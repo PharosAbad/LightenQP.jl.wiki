@@ -16,7 +16,7 @@ $$
 
 with positive semi-definite symmetric matrix $\mathbf{V}\in\mathbb{R}^{N\times N}$.
 
-Given this solver, a general quadratic programming formulation (`OOQP + d≤z≤u + h≤Cz`)
+Given this solver, a general quadratic programming formulation (`OOQP + d≤x≤u + h≤Cx`)
 
 $$
 \begin{array}
@@ -29,7 +29,7 @@ s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-is solved by `LightenQP` easily, by packaging `d≤z≤u + h≤Cz` into `Cz≤g` using [`mpcQP(V, q, A, b, C, g, d, u, h; settings)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#solve-a-qp-model).
+is solved by `LightenQP` easily, by packaging `d≤x≤u + h≤Cx` into `Cx≤g` using [`mpcQP(V, q, A, b, C, g, d, u, h; settings)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#solve-a-qp-model).
 
 # Examples
 
