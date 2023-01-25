@@ -1,0 +1,150 @@
+*LightenQP* follows closely the the implementation of the C/C++ solver [OOQP](https://github.com/emgertz/OOQP)
+
+# Define a QP model
+
+Object 
+
+```Julia
+Q = OOQP(V, A, C, q, b, g)
+```
+
+or
+
+```Julia
+Q = OOQP(V, q; A=A, b=b, C=C, g=g)
+```
+
+defines the `OOQP` model:
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}%
+\mathbf{q}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}
+\end{array}
+$$
+
+## Default Values
+For the 
+
+```Julia
+OOQP(V, q; kwargs...)
+```
+
+the default values are  ( $\mathbf{A}=\mathbf{1}^{\prime}, \mathbf{b}=1, \mathbf{C}=-\mathbf{I}, \mathbf{g}=0$ ): 
+```Julia
+A = ones(1,N), b = [1],  C = -I, g = zeros(N)
+```
+
+Hence, `OOQP(V, q)` defines the following default model (no short sale in portfolio selection): 
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}%
+\mathbf{q}\\
+s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
+& \mathbf{z}\geq 0\in\mathbb{R}^{N}
+\end{array}
+$$
+
+## Portfolio Selection
+
+For portfolio optimization, `OOQP(V, q, u)` defines
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}%
+\mathbf{q}\\
+s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+# Solve a QP model
+
+Let `Q` be an `OOQP` object , we can solve it by
+
+```Julia
+x, status = solveOOQP(Q; settings=Settings())
+```
+
+the output `x` and `status`:
+
+```
+    x::Solution   : structure containing the primal solution 'x', dual variables 'y' and 'z' corresponding to the equality 
+                     and inequality multipliers respectively, and slack variables 's'
+    status::Int   : > 0 if successful (=iter_count), 0 if infeasibility detected, < 0 if not converged (=-iter_count)
+```
+
+
+Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
+
+## Solved by `mpcQP`
+
+* `x, status = mpcQP(V, q, A, b, C, g; settings)` solves the standard `OOQP` model
+* `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤z≤u'` model
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\mathbf{q}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+* `x, status = mpcQP(V, q, d, u; settings)` solves the `OOQP + 'd≤z≤u' - 'Az=b, Cz≤g'` model
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\mathbf{q}\\
+s.t. & \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+* `x, status = mpcQP(V, q, C, g, d, u, h; settings)` solves the `OOQP + 'd≤z≤u' + 'h≤Cz' - 'Az=b'` model
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\mathbf{q}\\
+s.t. & \mathbf{h}\leq\mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+* `x, status = mpcQP(V, q, A, b, C, g, d, u, h; settings)` solves the `OOQP + 'd≤z≤u' + 'h≤Cz'` model
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\mathbf{q}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{h}\leq\mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+# Settings
+
+The fields of struct `Settings` are
+
+```Julia
+struct Settings
+    maxIter::Int64      #777
+    scaleStep::T        #0.99   a crude step scaling factor (using Mehrotra's heuristic maybe better)
+    tolMu::T            #2^-47 ≈ 7.1e-15  violation of the complementarity condition
+    tolR::T             #2^-37 ≈ 7.3e-12  norm(resid) <= tolR * norm(OOQP)
+    minPhi::T           #2^23 = 8388608 ≈ 1e7    phi_min_history, not a foolproof test
+end
+```
