@@ -85,6 +85,8 @@ Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
 
 ## Solved by `mpcQP`
 
+`mpcQP` wraps `OOQP(...) + solveOOQP(...)`:
+
 * `x, status = mpcQP(V, q, A, b, C, g; settings)` solves the standard `OOQP` model
 * `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤z≤u'` model
 
