@@ -19,10 +19,10 @@ defines the `OOQP` model:
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}%
+\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}+\mathbf{x}^{\prime}%
 \mathbf{q}\\
-s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
-& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}
+s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}
 \end{array}
 $$
 
@@ -91,47 +91,47 @@ Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}+\mathbf{x}^{\prime}
 \mathbf{q}\\
-s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
-& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}\\
-& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
 
-* `x, status = mpcQP(V, q, d, u; settings)` solves the `OOQP + 'd≤z≤u' - 'Az=b, Cz≤g'` model
+* `x, status = mpcQP(V, q, d, u; settings)` solves the `OOQP + 'd≤x≤u' - 'Ax=b, Cx≤g'` model
 
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}+\mathbf{x}^{\prime}
 \mathbf{q}\\
-s.t. & \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+s.t. & \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
 
-* `x, status = mpcQP(V, q, C, g, d, u, h; settings)` solves the `OOQP + 'd≤z≤u' + 'h≤Cz' - 'Az=b'` model
+* `x, status = mpcQP(V, q, C, g, d, u, h; settings)` solves the `OOQP + 'd≤x≤u' + 'h≤Cx' - 'Ax=b'` model
 
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}+\mathbf{x}^{\prime}
 \mathbf{q}\\
-s.t. & \mathbf{h}\leq\mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}\\
-& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+s.t. & \mathbf{h}\leq\mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
 
-* `x, status = mpcQP(V, q, A, b, C, g, d, u, h; settings)` solves the `OOQP + 'd≤z≤u' + 'h≤Cz'` model
+* `x, status = mpcQP(V, q, A, b, C, g, d, u, h; settings)` solves the `OOQP + 'd≤x≤u' + 'h≤Cx'` model
 
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
+\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}+\mathbf{x}^{\prime}
 \mathbf{q}\\
-s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
-& \mathbf{h}\leq\mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{L}\\
-& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{h}\leq\mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
 
