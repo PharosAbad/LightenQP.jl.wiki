@@ -28,7 +28,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-is solved by `LightenQP` easily, by packaging `d≤z≤u + h≤Cz` into `Cz≤g` using `mpcQP(V, q, A, b, C, g, d, u, h; options)`.
+is solved by `LightenQP` easily, by packaging `d≤z≤u + h≤Cz` into `Cz≤g` using `mpcQP(V, q, A, b, C, g, d, u, h; settings)`.
 
 ## An example
 
