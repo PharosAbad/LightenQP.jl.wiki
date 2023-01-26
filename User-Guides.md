@@ -145,12 +145,12 @@ $$
 Given `OOQP` object `O`, 
 
 ```Julia
-ePortfolio(O::OOQP; settings, mu=-Inf)
-ePortfolio(O::OOQP, Le; settings)
+MVPortfolio(O::OOQP; settings, L=-Inf)
+MVPortfolio(O::OOQP, mu; settings)
 ```
 
 solve the following portfolio optimization model: as an illustration, let `O` be a `MVP(L=-1)` model
-* `ePortfolio(O)`, `ePortfolio(O, -Inf)`, or `ePortfolio(O; mu=-Inf)`:  for `MVP(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
+* `MVPortfolio(O)`, `MVPortfolio(O, -Inf)`, or `MVPortfolio(O; L=-Inf)`:  for `MVP(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
 
 $$
 \begin{array}
@@ -162,7 +162,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-* `ePortfolio(O, Inf)` or `ePortfolio(O; mu=+Inf)`: for `MVP(L=Inf)`, HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
+* `MVPortfolio(O, Inf)` or `MVPortfolio(O; L=+Inf)`: for `MVP(L=Inf)`, HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
 
 $$
 \begin{array}
@@ -177,7 +177,7 @@ $$
 
 where $\mu_H$ is the highest expected return available, which is automatically computed by [`mpcLP(O; min=false)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#linear-programming)
 
-* `ePortfolio(O; mu=mu0)`: for  `MVP(mu=mu0)`, the minimum variance portfolio at $\mu=\mu_0$. By removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
+* `MVPortfolio(O, mu0)`: for  `MVP(mu=mu0)`, the minimum variance portfolio at $\mu=\mu_0$. By removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
 
 $$
 \begin{array}
@@ -190,7 +190,7 @@ s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
 \end{array}
 $$
 
-* `ePortfolio(O, L0)`: for `MVP(L=L0)`, the minimum variance portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
+* `MVPortfolio(O; L=L0)`: for `MVP(L=L0)`, the minimum variance portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
 
 $$
 \begin{array}
