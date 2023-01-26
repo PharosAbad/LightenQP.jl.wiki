@@ -69,15 +69,15 @@ While `OOQP(V, A, C, q, b, g, d, u)` defines the `PS(-1)` model: (`OOQP + 'd≤z
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{x}^{\prime}\mathbf{Vx}+\mathbf{x}^{\prime}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}
 \mathbf{q}\\
-s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
-& \mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}\\
-& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
 
-Why call it `PS(-1)`? It is $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki)
+Why call it `PS(-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the $J$ in *EfficientFrontier*.
 
 # Solve a QP model
 
@@ -103,7 +103,7 @@ Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
 `mpcQP` wraps `OOQP(...) + solveOOQP(...)`, and solves QP in the following forms:
 
 * `x, status = mpcQP(V, q, A, b, C, g; settings)` solves the standard `OOQP` model
-* `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤z≤u'` model ( `PS(-1)` model )
+* `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤x≤u'` model ( `PS(-1)` model )
 * `x, status = mpcQP(V, q, d, u; settings)` solves the `OOQP + 'd≤x≤u' - 'Ax=b, Cx≤g'` model
 
 $$
