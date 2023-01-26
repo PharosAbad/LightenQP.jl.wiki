@@ -64,7 +64,7 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-While `OOQP(V, A, C, q, b, g, d, u)` defines the `PS(-1)` model: (`OOQP + 'd≤z≤u'`) 
+While `OOQP(V, A, C, q, b, g, d, u)` defines the `PS(L=-1)` model: (`OOQP + 'd≤z≤u'`) 
 
 $$
 \begin{array}
@@ -77,7 +77,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-Why call it `PS(-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the $J$ in *EfficientFrontier*.
+Why call it `PS(L=-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the $J$ in *EfficientFrontier*.
 
 # Solve a QP model
 
@@ -139,6 +139,68 @@ s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
 & \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
+
+## Portfolio Selection
+
+Given `OOQP` object `O`, `ePortfolio(O::OOQP; settings, mu=-Inf)` solve the following portfolio optimization model: as an illustration, let `O` be a standard `OOQP` model
+* `ePortfolio(O)` for `PS(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+* `ePortfolio(O; mu=+Inf)` for  `PS(L=1)`, by setting $\mathbf{q}\to -\mathbf{q}$ ( $L=1$ in *EfficientFrontier*)
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-\mathbf{z}^{\prime}\mathbf{q}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+* `ePortfolio(O; mu=mu0)` for  `PS(mu=mu0)`, by removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
+s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
+& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+# Linear Programming
+
+Solving a LP through `solveOOQP`, surely is not efficient since it is a QP solver, it simply set $\mathbf{V}=0$. Hence, using a LP solver will often do a better job.
+
+```Julia
+x, status = mpcLP(q, A, b, C, g; settings)
+x, status = mpcLP(O::OOQP; settings)
+
+```
+solve the following LP model
+
+$$
+\begin{array}
+[c]{cl}
+\min & \mathbf{q}^{\prime}\mathbf{x}\\
+s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}\\
+& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
 
 # Settings
 
