@@ -142,8 +142,15 @@ $$
 
 ## Portfolio Selection
 
-Given `OOQP` object `O`, `ePortfolio(O::OOQP; settings, mu=-Inf, Le=0.0)` solve the following portfolio optimization model: as an illustration, let `O` be a `MVP(L=-1)` model
-* `ePortfolio(O)`, or `ePortfolio(O; mu=-Inf)`:  for `MVP(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
+Given `OOQP` object `O`, 
+
+```Julia
+ePortfolio(O::OOQP; settings, mu=-Inf)
+ePortfolio(O::OOQP, Le; settings)
+```
+
+solve the following portfolio optimization model: as an illustration, let `O` be a `MVP(L=-1)` model
+* `ePortfolio(O)`, `ePortfolio(O, -Inf)`, or `ePortfolio(O; mu=-Inf)`:  for `MVP(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
 
 $$
 \begin{array}
@@ -155,7 +162,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-* `ePortfolio(O; mu=+Inf)`: for `MVP(L=Inf)`, HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
+* `ePortfolio(O, Inf)` or `ePortfolio(O; mu=+Inf)`: for `MVP(L=Inf)`, HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
 
 $$
 \begin{array}
@@ -183,7 +190,7 @@ s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
 \end{array}
 $$
 
-* `ePortfolio(O; mu=-Inf, Le=L0)`: for `MVP(L=L0)`, the minimum variance portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
+* `ePortfolio(O, L0)`: for `MVP(L=L0)`, the minimum variance portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
 
 $$
 \begin{array}
@@ -195,7 +202,6 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-Note that $L=L_0$ (`Le=L0`) is set only when `mu=-Inf` is presented
 
 # Linear Programming
 
