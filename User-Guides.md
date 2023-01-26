@@ -142,7 +142,7 @@ $$
 
 ## Portfolio Selection
 
-Given `OOQP` object `O`, `ePortfolio(O::OOQP; settings, mu=-Inf)` solve the following portfolio optimization model: as an illustration, let `O` be a standard `OOQP` model
+Given `OOQP` object `O`, `ePortfolio(O::OOQP; settings, mu=-Inf)` solve the following portfolio optimization model: as an illustration, let `O` be a `PS(L=-1)` model
 * `ePortfolio(O)` for `PS(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
 
 $$
@@ -176,17 +176,41 @@ $$
 s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
 & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 & \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
-& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
 
 # Linear Programming
 
-Solving a LP through `solveOOQP`, surely is not efficient since it is a QP solver, it simply set $\mathbf{V}=0$. Hence, using a LP solver will often do a better job.
+Solving a LP through `solveOOQP`, surely is not efficient since it is a QP solver.
+
+```Julia
+x, status = mpcLP(O::OOQP; settings)
+
+```
+
+It simply set $\mathbf{V}=0$. Hence, using a genuine LP solver will often do a better job.
+
 
 ```Julia
 x, status = mpcLP(q, A, b, C, g; settings)
-x, status = mpcLP(O::OOQP; settings)
+
+```
+solve the following LP model
+
+$$
+\begin{array}
+[c]{cl}
+\min & \mathbf{q}^{\prime}\mathbf{x}\\
+s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cx}\leq\mathbf{g}\in\mathbb{R}^{L}
+\end{array}
+$$
+
+and
+
+```Julia
+x, status = mpcLP(q, A, b, C, g, d, u; settings)
 
 ```
 solve the following LP model
@@ -200,7 +224,6 @@ s.t. & \mathbf{Ax}=\mathbf{b}\in\mathbb{R}^{M}\\
 & \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
 $$
-
 
 # Settings
 
