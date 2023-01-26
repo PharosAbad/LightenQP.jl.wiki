@@ -155,7 +155,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-* `ePortfolio(O; mu=+Inf)`: for `MVP(L=Inf)`, highest expected return efficient portfolio, called HVEP (Highest Variance Efficient Portfolio)
+* `ePortfolio(O; mu=+Inf)`: for `MVP(L=Inf)`, HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
 
 $$
 \begin{array}
