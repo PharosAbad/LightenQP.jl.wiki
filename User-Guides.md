@@ -64,7 +64,7 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-While `OOQP(V, A, C, q, b, g, d, u)` defines the `MVP(L=-1)` model: (`OOQP + 'd≤z≤u'`) 
+While `OOQP(V, A, C, q, b, g, d, u)` defines the `FP(L=-1)` model: (`OOQP + 'd≤z≤u'`) 
 
 $$
 \begin{array}
@@ -77,7 +77,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-Why call it `MVP(L=-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the $J$ in *EfficientFrontier*.
+Why call it `FP(L=-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the $J$ in *EfficientFrontier*.
 
 # Solve a QP model
 
@@ -103,7 +103,7 @@ Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
 `mpcQP` wraps `OOQP(...) + solveOOQP(...)`, and solves QP in the following forms:
 
 * `x, status = mpcQP(V, q, A, b, C, g; settings)` solves the standard `OOQP` model
-* `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤x≤u'` model ( `MVP(L=-1)` model )
+* `x, status = mpcQP(V, q, A, b, C, g, d, u; settings)` solves the `OOQP + 'd≤x≤u'` model ( `FP(L=-1)` model )
 * `x, status = mpcQP(V, q, d, u; settings)` solves the `OOQP + 'd≤x≤u' - 'Ax=b, Cx≤g'` model
 
 $$
@@ -145,12 +145,13 @@ $$
 Given `OOQP` object `O`, 
 
 ```Julia
-MVPortfolio(O::OOQP; settings, L=-Inf)
-MVPortfolio(O::OOQP, mu; settings)
+fPortfolio(O::OOQP; settings, L=0)
+fPortfolio(O::OOQP, mu; settings)
 ```
 
-solve the following portfolio optimization model: as an illustration, let `O` be a `MVP(L=-1)` model
-* `MVPortfolio(O)`, `MVPortfolio(O, -Inf)`, or `MVPortfolio(O; L=-Inf)`:  for `MVP(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called Global Minimum Variance Portfolio, GMVP) , by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
+solve the following portfolio optimization model: as an illustration, let `O` be a `FP(L=-1)` model
+
+* `fPortfolio(O)`: for `FP(L=0)`, LVEP (Lowest Variance Efficient Portfolio, also called GMVP, Global Minimum Variance Portfolio), by setting $\mathbf{q}=0$ ( $L=0$ in *EfficientFrontier*)
 
 $$
 \begin{array}
@@ -162,7 +163,22 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-* `MVPortfolio(O, Inf)` or `MVPortfolio(O; L=+Inf)`: for `MVP(L=Inf)`, HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
+* `fPortfolio(O; L=-Inf)`, or `fPortfolio(O, -Inf)`:  for `FP(L=-Inf)`, LMFP (Lowest Mean Frontier Portfolio)
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
+s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_L\\
+& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+where $\mu_L$ is the lowest expected return available, which is automatically computed by [`mpcLP(O)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#linear-programming)
+
+* `fPortfolio(O, Inf)` or `fPortfolio(O; L=+Inf)`: for `FP(L=Inf)`, HMFP (Highest Mean Frontier Portfolio), or HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
 
 $$
 \begin{array}
@@ -177,7 +193,7 @@ $$
 
 where $\mu_H$ is the highest expected return available, which is automatically computed by [`mpcLP(O; min=false)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#linear-programming)
 
-* `MVPortfolio(O, mu0)`: for  `MVP(mu=mu0)`, the minimum variance portfolio at $\mu=\mu_0$. By removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
+* `fPortfolio(O, mu0)`: for  `FP(mu=mu0)`, the frontier (minimum variance) portfolio at $\mu=\mu_0$. By removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
 
 $$
 \begin{array}
@@ -190,7 +206,7 @@ s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
 \end{array}
 $$
 
-* `MVPortfolio(O; L=L0)`: for `MVP(L=L0)`, the minimum variance portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
+* `fPortfolio(O; L=L0)`: for `FP(L=L0)`, the frontier (minimum variance) portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
 
 $$
 \begin{array}
