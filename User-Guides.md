@@ -77,7 +77,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-Why call it `FP(L=-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the $J$ in *EfficientFrontier*.
+Why call it `FP(L=-1)`? It is the trade-off coefficient $L=-1$ in [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl/wiki). Note that the $L$ in *LightenQP* corresponds to the value $J+2N$ in *EfficientFrontier*.
 
 # Solve a QP model
 
