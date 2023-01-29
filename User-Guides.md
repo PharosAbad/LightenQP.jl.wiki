@@ -43,8 +43,7 @@ Hence, `OOQP(V, q)` defines the following default model (no short sale in portfo
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}%
-\mathbf{q}\\
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}\mathbf{q}\\
 s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 & \mathbf{z}\geq 0\in\mathbb{R}^{N}
 \end{array}
@@ -57,8 +56,7 @@ For portfolio optimization, `OOQP(V, q, u)` defines
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}%
-\mathbf{q}\\
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}+\mathbf{z}^{\prime}\mathbf{q}\\
 s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 & \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
