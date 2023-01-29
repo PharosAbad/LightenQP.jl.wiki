@@ -272,7 +272,7 @@ Objective function value the goal to achieve usually, such as to minimize energy
 
 To test the SP500 data, run (uncomment the line in `SpeedAccuracy.jl`)
 ```Julia
-#Sl, So, Sc, Al, Ao, Ac, Tl, To, Tc, Ol, Oo, Oc = cmpSA(:SP500) #N = 263, a positive-definite part extract from the full SP500
+#Sl, So, Sc, Al, Ao, Ac, Tl, To, Tc, Ol, Oo, Oc = cmpSA(:SP500) #N = 263, a positive-definite part of the full SP500
 ```
 
 Here are our limited test result: `LightenQP`'s setting is tweet for portfolio optimization. `OSQP` and `Clarabel`'s default settings are not tuned for portfolio optimization, so we reset them in `uOSQP.jl` and `uClarabel.jl`, respectively.
