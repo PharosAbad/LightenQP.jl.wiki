@@ -3,7 +3,13 @@ We present our limit test on the following package for portfolio selection
 * [OSQP](https://osqp.org/): an Operator Splitting QP numerical Solver
 * [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl): a Julia implementation of an interior point numerical solver
 
+To replicate our result, download the following files, and run `SpeedAccuracy.jl`
+1. https://github.com/PharosAbad/LightenQP.jl/raw/main/examples/SpeedAccuracy.jl
+1. https://github.com/PharosAbad/EfficientFrontier.jl/raw/main/examples/uOSQP.jl
+1. https://github.com/PharosAbad/EfficientFrontier.jl/raw/main/examples/uClarabel.jl
 
+
+The outputs from `SpeedAccuracy.jl`
 
 First, checking if it is solved successfully: `1` success, `0` fail (infeasible, max iteration exceeded, etc)
 ```
@@ -264,9 +270,9 @@ Objective function value the goal to achieve usually, such as to minimize energy
 
 # Summary
 
-To test the SP500 data, run
+To test the SP500 data, run (uncomment the line in `SpeedAccuracy.jl`)
 ```Julia
-cmpSA(:SP500)
+#Sl, So, Sc, Al, Ao, Ac, Tl, To, Tc, Ol, Oo, Oc = cmpSA(:SP500)
 ```
 
 Here are our limited test result: `LightenQP`'s setting is tweet for portfolio optimization. `OSQP` and `Clarabel`'s default settings are not tuned for portfolio optimization, so we reset them in `uOSQP.jl` and `uClarabel.jl`, respectively.
