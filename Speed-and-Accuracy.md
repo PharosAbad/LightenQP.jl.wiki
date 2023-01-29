@@ -9,7 +9,7 @@ To replicate our result, download the following files, and run `SpeedAccuracy.jl
 1. https://github.com/PharosAbad/EfficientFrontier.jl/raw/main/examples/uClarabel.jl
 
 
-The outputs from `SpeedAccuracy.jl`
+The outputs from `SpeedAccuracy.jl`: the first column is the corner portfolios (except the last one, the GMVP), and the $i$-th row is the `range(cp[i], stop=cp[i+1], length=17)[1:end-1]`, say, linspace from the expected return of corner portfolio $i$ to $i+1$
 
 First, checking if it is solved successfully: `1` success, `0` fail (infeasible, max iteration exceeded, etc)
 ```
