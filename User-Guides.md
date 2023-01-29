@@ -167,8 +167,8 @@ $$
 \begin{array}
 [c]{cl}
 \min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
-s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_L\\
-& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{q}^{\prime}\mathbf{z}=\mu_L\\
 & \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
 & \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
@@ -182,8 +182,8 @@ $$
 \begin{array}
 [c]{cl}
 \min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
-s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_H\\
-& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{q}^{\prime}\mathbf{z}=\mu_H\\
 & \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
 & \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
@@ -197,8 +197,8 @@ $$
 \begin{array}
 [c]{cl}
 \min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
-s.t. & \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
-& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{q}^{\prime}\mathbf{z}=\mu_0\\
 & \mathbf{Cz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
 & \boldsymbol{d}\leq\mathbf{x}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
