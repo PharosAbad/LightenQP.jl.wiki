@@ -74,7 +74,7 @@ First, checking if it is solved successfully: `1` success, `0` fail (infeasible,
 
 ```
 # Accuracy
-Accuracy is the portfolio weights `z0` relative to the *true value* `z0`, reported by `norm(z-z0, Inf)`. In the context of portfolio optimization, the accuracy of the solution (portfolio weights) is more important than the accuracy of objective function value. 
+Accuracy is the portfolio weights `z` relative to the *true value* `z0`, reported by `norm(z-z0, Inf)`. In the context of portfolio optimization, the accuracy of the solution (portfolio weights) is more important than the accuracy of objective function value. 
 
 ```
 ------- Accuracy -------LightenQP/OSQP/Clarabel
