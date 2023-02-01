@@ -216,6 +216,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
+**Hints**: `L` version `fPortfolio(O; L=L0)` is better than `mu` version `fPortfolio(O, mu0)`. Since they are less constrains, `L` versions present faster speed,  better numerical stability and accuracy.
 
 # Linear Programming
 
