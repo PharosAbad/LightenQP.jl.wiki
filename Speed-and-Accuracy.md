@@ -9,7 +9,7 @@ To replicate our result, download the following files, and run `SpeedAccuracy.jl
 1. https://github.com/PharosAbad/EfficientFrontier.jl/raw/main/examples/uClarabel.jl
 
 
-The outputs from `SpeedAccuracy.jl`: the first column is the corner portfolios (except the last one, the GMVP), and the $i$-th row is the `range(cp[i], stop=cp[i+1], length=17)[1:end-1]`, say, linspace from the expected return of corner portfolio $i$ to $i+1$
+The **outputs** (`stdout.txt` or `stdoutL.txt`) from `SpeedAccuracy.jl`: the first column is the corner portfolios (except the last one, the GMVP), and the $i$-th row is the `range(cp[i], stop=cp[i+1], length=17)[1:end-1]`, say, linspace from the expected return of corner portfolio $i$ to $i+1$
 
 First, checking if it is solved successfully: `1` success, `0` fail (infeasible, max iteration exceeded, etc)
 ```
@@ -287,3 +287,5 @@ Here are our limited test result: `LightenQP`'s setting is tweet for portfolio o
 Among these numerical solvers, `OSQP` is best for accuracy. For speeds, they are in the same class. However, `OSQP` deteriorate when solving the portfolios approaching the top part of frontier.  For these high expected return portfolios, using `OSQP` should be avoided.
 
 As now we have analytical solver `EfficientFrontier.jl` ([A Quick Example](https://github.com/PharosAbad/EfficientFrontier.jl/wiki/A-Quick-Example)) for portfolio selection, using numerical solvers has become a fallback.
+
+*Appendix*: in the `L` version (`stdoutL.txt`), the OSQP improves a lot.
