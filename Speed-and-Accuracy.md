@@ -77,7 +77,7 @@ First, checking if it is solved successfully: `1` success, `0` fail (infeasible,
 Accuracy is the portfolio weights `z` relative to the *true value* `z0`, reported by `norm(z-z0, Inf)`. In the context of portfolio optimization, the accuracy of the solution (portfolio weights) is more important than the accuracy of objective function value. 
 
 ```
-------- Accuracy -------LightenQP/OSQP/Clarabel
+------- Accuracy -------LightenQP/OSQP/Clarabel   [9.26e-9, 2.11e-9, 1.56e-7]
 18×16 Matrix{Float64}:
  2.84e-15  4.44e-14  4.26e-14  4.44e-14  4.36e-14  3.28e-14  4.01e-14  4.19e-14  3.07e-14  2.75e-14  3.76e-14  2.9e-14   2.41e-14  2.52e-14  2.53e-14  1.98e-14
  7.42e-16  1.78e-15  2.0e-15   1.24e-15  1.64e-15  1.55e-15  1.33e-15  8.33e-16  4.3e-16   4.02e-16  6.52e-16  4.3e-16   5.69e-16  5.2e-16   6.52e-16  6.73e-16
@@ -272,7 +272,7 @@ Objective function value the goal to achieve usually, such as to minimize energy
 
 To test the SP500 data, run (uncomment the line in `SpeedAccuracy.jl`)
 ```Julia
-#Sl, So, Sc, Al, Ao, Ac, Tl, To, Tc, Ol, Oo, Oc = cmpSA(:SP500) #N = 263, a positive-definite part of the full SP500
+#cmpSA(:SP500) #N = 263, a positive-definite part of the full SP500
 ```
 
 Here are our limited test result: `LightenQP`'s setting is tweet for portfolio optimization. `OSQP` and `Clarabel`'s default settings are not tuned for portfolio optimization, so we reset them in `uOSQP.jl` and `uClarabel.jl`, respectively.
