@@ -277,11 +277,11 @@ $$
 The fields of struct `Settings` are
 
 ```Julia
-struct Settings
+struct Settings{T<:AbstractFloat}
     maxIter::Int64      #777
     scaleStep::T        #0.99   a crude step scaling factor (using Mehrotra's heuristic maybe better)
     tol::T              #2^-26 ≈ 1.5e-8   general (not use in OOQP solver)
-    tolMu::T            #2^-52 ≈ 2.2e-16  violation of the complementarity condition
+    tolMu::T            #2^-52 ≈ 2.2e-16  violation of the complementary condition
     tolR::T             #2^-49 ≈ 1.8e-15  norm(resid) <= tolR * norm(OOQP)
     minPhi::T           #2^23 = 8388608 ≈ 1e7    phi_min_history, not a foolproof test
 end
