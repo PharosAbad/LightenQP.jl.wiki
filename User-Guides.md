@@ -274,7 +274,7 @@ $$
 
 # Settings
 
-The fields of struct `Settings` are
+The fields of struct `Settings` are (for `Float64`)
 
 ```Julia
 struct Settings{T<:AbstractFloat}
