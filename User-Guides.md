@@ -94,7 +94,7 @@ the output `x` and `status`:
 ```
 
 
-Using `mpcQP`, we can solve a QP model without fist defining an `OOQP` object.
+Using `mpcQP`, we can solve a QP model without first defining an `OOQP` object.
 
 ## Solved by `mpcQP`
 
