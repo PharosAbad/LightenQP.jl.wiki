@@ -143,8 +143,8 @@ $$
 Given `OOQP` object `O`, 
 
 ```Julia
-fPortfolio(O::OOQP; settings, L=0)
-fPortfolio(O::OOQP, mu; settings)
+fPortfolio(O::OOQP, L=0; settings)
+fPortfolio(mu, O::OOQP; settings)
 ```
 
 solve the following portfolio optimization model: as an illustration, let `O` be a `FP(L=-1)` model
@@ -161,7 +161,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-* `fPortfolio(O; L=-Inf)`, or `fPortfolio(O, -Inf)`:  for `FP(L=-Inf)`, LMFP (Lowest Mean Frontier Portfolio)
+* `fPortfolio(O, -Inf)`:  for `FP(L=-Inf)`, LMFP (Lowest Mean Frontier Portfolio)
 
 $$
 \begin{array}
@@ -176,7 +176,7 @@ $$
 
 where $\mu_L$ is the lowest expected return available, which is automatically computed by [`mpcLP(O)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#linear-programming)
 
-* `fPortfolio(O, Inf)` or `fPortfolio(O; L=+Inf)`: for `FP(L=Inf)`, HMFP (Highest Mean Frontier Portfolio), or HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
+* `fPortfolio(O, Inf)`: for `FP(L=Inf)`, HMFP (Highest Mean Frontier Portfolio), or HVEP (Highest Variance Efficient Portfolio), is the highest expected return efficient portfolio
 
 $$
 \begin{array}
@@ -191,7 +191,7 @@ $$
 
 where $\mu_H$ is the highest expected return available, which is automatically computed by [`mpcLP(O; min=false)`](https://github.com/PharosAbad/LightenQP.jl/wiki/User-Guides#linear-programming)
 
-* `fPortfolio(O, mu0)`: for  `FP(mu=mu0)`, the frontier (minimum variance) portfolio at $\mu=\mu_0$. By removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
+* `fPortfolio(mu0, O)`: for  `FP(mu=mu0)`, the frontier (minimum variance) portfolio at $\mu=\mu_0$. By removing $\mathbf{z}^{\prime}\mathbf{q}$ term in the objective function, and adding $\mathbf{q}^{\prime}\mathbf{z}=\mu_0$ to the equality constraints
 
 $$
 \begin{array}
@@ -204,7 +204,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-* `fPortfolio(O; L=L0)`: for `FP(L=L0)`, the frontier (minimum variance) portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
+* `fPortfolio(O, L0)`: for `FP(L=L0)`, the frontier (minimum variance) portfolio at $L=L_0$. By setting $\mathbf{q}\to -L_0\mathbf{q}$ ( $L=L_0$ in *EfficientFrontier* )
 
 $$
 \begin{array}
@@ -216,7 +216,7 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
-**Hints**: `L` version `fPortfolio(O; L=L0)` is better than `mu` version `fPortfolio(O, mu0)`. Since they are less constrains, `L` versions present faster speed,  better numerical stability and accuracy.
+**Hints**: `L` version `fPortfolio(O, L0)` is better than `mu` version `fPortfolio(mu0, O)`. Since they are less constrains, `L` versions present faster speed,  better numerical stability and accuracy.
 
 # Linear Programming
 
