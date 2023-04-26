@@ -38,7 +38,7 @@ First, checking if it is solved successfully: `1` success, `0` fail (infeasible,
 Accuracy is the portfolio weights `z` relative to the *true value* `z0`, reported by `norm(z-z0, Inf)`. In the context of portfolio optimization, the accuracy of the solution (portfolio weights) is more important than the accuracy of objective function value. 
 
 ```
-------- Accuracy -------SSQP/OSQP/Clarabel   [9.26e-9, 2.38e-8, 1.3e-7]
+------- Accuracy -------LightenQP/OSQP/Clarabel   [9.26e-9, 2.38e-8, 1.3e-7]
 ---- quantile 99% ----   [5.48e-9, 1.42e-9, 3.94e-8]
 ------- median -------   [1.96e-15, 9.06e-16, 1.53e-14]
 ---- quantile  1% ----   [2.22e-16, 1.39e-16, 5.58e-16]
@@ -107,7 +107,7 @@ Accuracy is the portfolio weights `z` relative to the *true value* `z0`, reporte
 Given by time used, less time for faster speed
 
 ```
---- Speed (time span, smaller for faster speed) ---SSQP/OSQP/Clarabel   [0.075, 0.0936, 0.827]
+--- Speed (time span, smaller for faster speed) ---LightenQP/OSQP/Clarabel   [0.075, 0.0936, 0.827]
 ---- quantile 99% ----   [0.013, 0.00293, 0.000341]
 ------- median -------   [0.000383, 0.000136, 0.000227]
 ---- quantile  1% ----   [0.000334, 8.59e-5, 0.000207]
@@ -177,7 +177,7 @@ Given by time used, less time for faster speed
 Objective function value the goal to achieve usually, such as to minimize energy consumption, or to maximize loading. However, in portfolio selection, the objective function is just served as a criterion, our goal is to allocate the fund. Hence, the solution as the portfolio weights,  is the main concern.
 
 ```
---- Objective function value (diff in sd, not variance) ---SSQP/OSQP/Clarabel   [9.24e-14, 6.31e-8, 1.17e-13]
+--- Objective function value (diff in sd, not variance) ---LightenQP/OSQP/Clarabel   [9.24e-14, 6.31e-8, 1.17e-13]
 ---- quantile 99% ----   [4.56e-15, 1.09e-14, 2.13e-14]
 ------- median -------   [0.0, 0.0, 1.78e-15]
 ---- quantile  1% ----   [-8.7e-14, -3.0e-9, -8.19e-14]
